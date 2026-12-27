@@ -1,0 +1,35 @@
+{% extends "menu.html" %}
+{% load static %}
+{% block title %}Recetas{% endblock %}
+{% block content %}
+     <!-- Content -->
+    <div class="container-fluid">
+       <h1>Recetas</h1>
+       <table style="width:50%">
+         <tbody id="my-recipes">
+         </tbody>
+       </table>
+       <div class="add-recipe">
+         <div class="add-recipe-content">
+            <label>Agregar receta</label>
+            <input type="text" id="title" name="title" placeholder="Nueva receta">
+            <button class="small-button" onclick="addRecipe()">Agregar</button>
+         </div>
+      </div>
+   </div>
+   <dialog id="ingredientModal">
+      <h2>Agregar Ingrediente</h2>
+
+      <label for="ingredientName">Ingrediente:</label>
+      <input type="text" id="ingredientName" placeholder="e.g. Tomato">
+      <label for="amount">Cantidad:</label>
+      <input type="text" id="amount" placeholder="e.g. 10g">
+      <br><br>
+
+      <button id="saveIngredientBtn">Save</button>
+      <button id="closeModalBtn">Cancel</button>
+   </dialog>
+{% endblock %}
+{% block extra_js %}
+<script src="{% static './myrecipes/js/myrecipes.js' %}"></script>
+{% endblock %}

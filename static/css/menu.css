@@ -240,7 +240,7 @@ canvas {
    font-size:16px;
    margin-left: 5px;
    margin-bottom: 5px;
-}*/
+}
 
 
 /*** Sidebar Styles ***/
@@ -382,3 +382,53 @@ canvas {
   font-size:16px;
   text-align: center;
 } 
+
+.checkboxcol{
+  width: 5%;
+}
+
+table {
+  width: 50%;
+  border-collapse: separate;
+  border-spacing: 0 8px;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom:10px;
+}
+
+tr{
+    outline: 1px solid #ddd;
+}
+
+td{
+    padding: 12px 16px;
+    background-color: #6b4423;
+    color: #F4D06F;
+    align-items: center;
+}
+
+tr:hover{
+  background-color:  #85532b;
+}
+
+td:first-child{
+    border-left: 1px solid #ddd;
+    border-radius: 10px 0 0 10px;
+}
+
+td:last-child{
+    border-right: 1px solid #ddd;
+    border-radius: 0 10px 10px 0;
+}
+
+.container-fluid .tiny-button{
+   padding: 6px 20px;
+   font-size:12px;
+   margin-left: 5px;
+   margin-bottom: 5px;
+   background-color: #2b1a0f;
+}
+
+.ingredient_list{
+  margin-left: 0px;
+}

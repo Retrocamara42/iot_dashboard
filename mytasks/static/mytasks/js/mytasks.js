@@ -42,7 +42,8 @@ function addTaskToTable(task){
     const title = document.createElement("span");
 
     tr.id = task["id"];
-    td1.style = "width: 5%";
+    tr.classList.add("mycustomrow");
+    td1.classList.add("checkboxcol");
 
     toggle.type = "checkbox";
     toggle.id = "checkbox"+task["id"];
@@ -53,7 +54,7 @@ function addTaskToTable(task){
     });
 
     title.innerText = task["title"];
-    td2.style = "text-align: left";
+    td2.style = "text-align: left;"
 
     document.getElementById("my-tasks").appendChild(tr);
     tr.appendChild(td1);

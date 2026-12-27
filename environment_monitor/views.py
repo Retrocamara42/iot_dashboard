@@ -11,7 +11,7 @@ from django.views.decorators.csrf import csrf_exempt
 from uuid import uuid4
 # Project imports
 from .models import *
-from .serializers import ApiTemperatureSerializer#,HumiditySerializer
+from .serializers import ApiTemperatureSerializer, ApiHumiditySerializer
 
 
 # VIEWS
@@ -42,6 +42,15 @@ class TemperatureViewApi(viewsets.ModelViewSet):
     queryset = Temperature.objects.all().filter(timestamp=Temperature.objects.order_by(
         "-timestamp").first().timestamp)
     serializer_class = ApiTemperatureSerializer
+    permission_classes = [permissions.IsAuthenticated]
+
+
+class HumidityViewApi(viewsets.ModelViewSet):
+    """ API endpoint to get last humidity value
+    """
+    queryset = Humidity.objects.all().filter(timestamp=Humidity.objects.order_by(
+        "-timestamp").first().timestamp)
+    serializer_class = ApiHumiditySerializer
     permission_classes = [permissions.IsAuthenticated]
 
 

@@ -6,6 +6,7 @@ import home.views as home
 import environment_monitor.views as env_monitor
 import AniM5Stack.views as anim5_stack
 import mytasks.views as mytasks
+import myrecipes.views as myrecipes
 from rest_framework import routers
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 
@@ -35,4 +36,12 @@ urlpatterns = [
     path("mytasks/add_task/", mytasks.add_task),
     path("mytasks/get_tasks/", mytasks.get_tasks),
     path("mytasks/remove_task/", mytasks.remove_task),
+    ### MyRecipes
+    path('myrecipes/', myrecipes.RecipesView.as_view()),
+    path("myrecipes/add_recipe/", myrecipes.add_recipe),
+    path("myrecipes/get_recipes/", myrecipes.get_recipes),
+    path("myrecipes/remove_recipe/", myrecipes.remove_recipe),
+    path("myrecipes/add_ingredient/", myrecipes.add_ingredient),
+    path("myrecipes/get_ingredients/", myrecipes.get_ingredients),
+    path("myrecipes/remove_ingredient/", myrecipes.remove_ingredient),
 ]

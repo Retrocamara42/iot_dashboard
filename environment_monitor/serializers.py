@@ -6,3 +6,9 @@ class ApiTemperatureSerializer(serializers.HyperlinkedModelSerializer):
         model = Temperature
         fields = ['timestamp','temperature']
 
+
+class ApiHumiditySerializer(serializers.HyperlinkedModelSerializer):
+    class Meta:
+        model = Humidity
+        fields = ['timestamp','humidity']
+
