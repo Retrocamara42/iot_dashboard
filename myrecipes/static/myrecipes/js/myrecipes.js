@@ -2,7 +2,7 @@ function addRecipe(){
     $.ajax({
         type:"POST",
         url: "/myrecipes/add_recipe/",
-        data: JSON.stringify({ "title": document.getElementById("title").value }),
+        data: JSON.stringify({ "title": document.getElementById("new_recipe").value }),
         dataType:"json",
         async: true,
         success: function(recipe){
@@ -88,7 +88,9 @@ $.ajax({
                             const p = document.createElement("p");
                             p.id = "no_ingredient";
                             p.innerText = "No ingredient yet";
-                            document.getElementById("my-ingredient").appendChild(p);
+                            const tr = document.getElementById(recipe["id"]);
+                            const content = $(tr).find("#content")[0];
+                            content.appendChild(p);
                         }
                     }
                 });
