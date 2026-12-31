@@ -22,9 +22,6 @@ class RecipesView(TemplateView):
 def add_recipe(request):
     """ API endpoint to add a recipe """
     if request.method == "POST":
-        print(request)
-        print(request.POST)
-        print(json_loads(list(dict(request.data).keys())[0]))
         serializer = ApiRecipeSerializer(data=json_loads(list(dict(request.data).keys())[0]))
         if serializer.is_valid():
             serializer.save()

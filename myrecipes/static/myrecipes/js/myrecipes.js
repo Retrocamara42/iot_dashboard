@@ -194,7 +194,6 @@ function deleteIngredient(event){
         dataType:"json",
         async: true,
         success: function(ingredient){
-            console.log(ingredient)
             li = document.getElementById(ingredient.recipe+"_"+ingredient.id);
             li.remove();
         }
